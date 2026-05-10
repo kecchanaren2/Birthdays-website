@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun 💖</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #dbeafe 100%);
+            min-height: 100vh;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ec4899, #a855f7, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            border: none;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #ec4899, #a855f7);
+            color: white;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-float {
+            position: absolute;
+            opacity: 0.2;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh);
+            }
+
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #fbcfe8;
+            background: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #ec4899;
+            background: white;
+        }
+
+        input[type="password"].error {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .shake {
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .message-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .photo-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .emoji-bounce {
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: linear-gradient(to right, #ec4899, #a855f7);
+        }
+
+        .progress-dot.inactive {
+            background: #d1d5db;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-scale {
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        .rotate-slow {
+            animation: rotate 20s linear infinite;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Confetti Component
+        function Confetti() {
+            const [confetti, setConfetti] = useState([]);
+
+            useEffect(() => {
+                const colors = ['#FF69B4', '#FFB6C1', '#DDA0DD', '#87CEEB', '#FFD700', '#FF1493'];
+                const pieces = [];
+
+                for (let i = 0; i < 50; i++) {
+                    pieces.push({
+                        id: i,
+                        left: Math.random() * 100,
+                        duration: 3 + Math.random() * 3,
+                        delay: Math.random() * 2,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+
+                setConfetti(pieces);
+            }, []);
+
+            return (
+                <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 50 }}>
+                    {confetti.map((piece) => (
+                        <div
+                            key={piece.id}
+                            className="confetti-piece"
+                            style={{
+                                left: `${piece.left}%`,
+                                backgroundColor: piece.color,
+                                animation: `fall ${piece.duration}s linear infinite`,
+                                animationDelay: `${piece.delay}s`,
+                                top: '-10px'
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        // Login Page Component
+        function LoginPage({ onLogin }) {
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState(false);
+            const [hearts, setHearts] = useState([]);
+
+            useEffect(() => {
+                // Generate floating hearts
+                const heartElements = [];
+                for (let i = 0; i < 8; i++) {
+                    heartElements.push({
+                        id: i,
+                        left: Math.random() * 100,
+                        delay: Math.random() * 5,
+                        duration: 15 + Math.random() * 10
+                    });
+                }
+                setHearts(heartElements);
+            }, []);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+
+                if (password === '241225') {
+                    onLogin();
+                } else {
+                    setError(true);
+                    setTimeout(() => {
+                        setError(false);
+                        setPassword('');
+                    }, 500);
+                }
+            };
+
+            return (
+                <div className="gradient-bg" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', position: 'relative', overflow: 'hidden' }}>
+                    {/* Floating hearts background */}
+                    {hearts.map((heart) => (
+                        <div
+                            key={heart.id}
+                            style={{
+                                position: 'absolute',
+                                left: `${heart.left}%`,
+                                fontSize: '1.5rem',
+                                opacity: 0.2,
+                                animation: `floatUp ${heart.duration}s linear infinite`,
+                                animationDelay: `${heart.delay}s`,
+                                bottom: '-50px'
+                            }}
+                        >
+                            ❤️
+                        </div>
+                    ))}
+
+                    <div className="card fade-in-scale" style={{ maxWidth: '500px', width: '100%', textAlign: 'center', position: 'relative', zIndex: 10 }}>
+                        <div style={{
+                            width: '80px',
+                            height: '80px',
+                            margin: '0 auto 1.5rem',
+                            background: 'linear-gradient(135deg, #ec4899, #a855f7)',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }} className="rotate-slow">
+                            <div style={{ fontSize: '2.5rem' }}>🔒</div>
+                        </div>
+
+                        <h1 className="text-gradient slide-up" style={{ fontSize: '2.5rem', marginBottom: '1rem', animationDelay: '0.2s' }}>
+                            Ada Sesuatu Untukmu
+                        </h1>
+
+                        <p className="slide-up" style={{ color: '#6b7280', marginBottom: '2rem', fontSize: '1.125rem', animationDelay: '0.3s' }}>
+                            ✨ Masukkan password spesial ✨
+                        </p>
+
+                        <form onSubmit={handleSubmit} className="slide-up" style={{ animationDelay: '0.4s' }}>
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Masukkan password..."
+                                className={error ? 'error shake' : ''}
+                                autoFocus
+                            />
+
+                            {error && (
+                                <p style={{ color: '#ef4444', marginTop: '0.5rem', fontSize: '0.875rem' }}>
+                                    Password salah, coba lagi! 💔
+                                </p>
+                            )}
+
+                            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1.5rem' }}>
+                                Buka Kejutan ✨
+                            </button>
+                        </form>
+
+                        <p className="slide-up" style={{ color: '#9ca3af', marginTop: '1.5rem', fontSize: '0.875rem', animationDelay: '0.6s' }}>
+                            💗 Hint: Tanggal spesial kita 💗
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+
+        // Confirmation Page Component
+        function ConfirmationPage({ onConfirm, onCancel, confirmationCount }) {
+            const [cancelClicked, setCancelClicked] = useState(false);
+            const [sparkles, setSparkles] = useState([]);
+
+            useEffect(() => {
+                setCancelClicked(false);
+            }, [confirmationCount]);
+
+            useEffect(() => {
+                // Generate sparkles
+                const sparkleElements = [];
+                for (let i = 0; i < 15; i++) {
+                    sparkleElements.push({
+                        id: i,
+                        left: Math.random() * 100,
+                        top: Math.random() * 100,
+                        delay: Math.random() * 2,
+                        duration: 3 + Math.random() * 2
+                    });
+                }
+                setSparkles(sparkleElements);
+            }, []);
+
+            const messages = [
+                {
+                    title: "Yakin Mau Buka?",
+                    subtitle: "Nanti ada kejutannya lho... 🎁",
+                    emoji: "🤔"
+                },
+                {
+                    title: "Yakin Banget?",
+                    subtitle: "Sekali buka nggak bisa ditutup lagi... 😊",
+                    emoji: "🎀"
+                },
+                {
+                    title: "Yakin Banget Banget?",
+                    subtitle: "Ini terakhir nih, siap-siap ya! 💖",
+                    emoji: "😍"
+                }
+            ];
+
+            const currentMessage = messages[confirmationCount];
+
+            const handleCancelClick = () => {
+                if (cancelClicked) {
+                    onConfirm();
+                } else {
+                    setCancelClicked(true);
+                }
+            };
+
+            return (
+                <div className="gradient-bg" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', position: 'relative', overflow: 'hidden' }}>
+                    {/* Sparkles background */}
+                    {sparkles.map((sparkle) => (
+                        <div
+                            key={sparkle.id}
+                            className="sparkle"
+                            style={{
+                                left: `${sparkle.left}%`,
+                                top: `${sparkle.top}%`,
+                                fontSize: '1.5rem',
+                                animationDelay: `${sparkle.delay}s`,
+                                animationDuration: `${sparkle.duration}s`
+                            }}
+                        >
+                            ✨
+                        </div>
+                    ))}
+
+                    <div className="card fade-in-scale" style={{ maxWidth: '600px', width: '100%', textAlign: 'center', position: 'relative', zIndex: 10 }}>
+                        <div className="emoji-bounce" style={{ fontSize: '6rem', marginBottom: '1.5rem' }}>
+                            {currentMessage.emoji}
+                        </div>
+
+                        <h1 className="text-gradient slide-up" style={{ fontSize: '3rem', marginBottom: '1rem' }}>
+                            {currentMessage.title}
+                        </h1>
+
+                        <p className="slide-up" style={{ fontSize: '1.25rem', color: '#6b7280', marginBottom: '2rem', animationDelay: '0.2s' }}>
+                            {currentMessage.subtitle}
+                        </p>
+
+                        <div className="slide-up" style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '2rem', animationDelay: '0.3s' }}>
+                            {[0, 1, 2].map((index) => (
+                                <div
+                                    key={index}
+                                    className={`progress-dot ${index <= confirmationCount ? 'active' : 'inactive'}`}
+                                />
+                            ))}
+                        </div>
+
+                        <div className="slide-up" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', animationDelay: '0.4s' }}>
+                            <button
+                                onClick={handleCancelClick}
+                                className={`btn ${cancelClicked ? 'btn-primary' : 'btn-secondary'}`}
+                                style={{ flex: '1', minWidth: '150px' }}
+                            >
+                                {cancelClicked ? '💗 Yakin!' : 'Nggak Jadi 😅'}
+                            </button>
+
+                            <button
+                                onClick={onConfirm}
+                                className="btn btn-primary"
+                                style={{ flex: '1', minWidth: '150px' }}
+                            >
+                                Yakin! ❤️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Birthday Page Component
+        function BirthdayPage() {
+            const [showContent, setShowContent] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => setShowContent(true), 500);
+                return () => clearTimeout(timer);
+            }, []);
+
+            return (
+                <div className="gradient-bg" style={{ minHeight: '100vh' }}>
+                    <Confetti />
+
+                    <div style={{ opacity: showContent ? 1 : 0, transition: 'opacity 1s' }}>
+                        {/* Hero Section */}
+                        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', textAlign: 'center' }}>
+                            <div style={{ maxWidth: '900px' }}>
+                                <div style={{ fontSize: '4rem', marginBottom: '2rem' }}>✨</div>
+
+                                <h1 className="text-gradient" style={{ fontSize: 'clamp(3rem, 10vw, 6rem)', marginBottom: '1rem' }}>
+                                    Selamat Ulang Tahun
+                                </h1>
+
+                                <div style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: '#ec4899', marginBottom: '2rem' }}>
+                                    Andini 💖
+                                </div>
+
+                                <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+                                    {['🎂', '🎉', '🎈', '🎁', '✨'].map((emoji, i) => (
+                                        <span
+                                            key={i}
+                                            className="emoji-bounce"
+                                            style={{
+                                                fontSize: '3rem',
+                                                animationDelay: `${i * 0.2}s`
+                                            }}
+                                        >
+                                            {emoji}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <p style={{ fontSize: '1.5rem', color: '#374151' }}>
+                                    Untuk orang tersayang yang membuat setiap hari menjadi istimewa
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Message Section */}
+                        <div style={{ padding: '4rem 1rem', background: 'rgba(255, 255, 255, 0.5)' }}>
+                            <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                                <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+                                    <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💗</div>
+                                    <h2 style={{ fontSize: '3rem', color: '#374151' }}>Untukmu, Sayangku</h2>
+                                </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
+                                    <div className="message-card">
+                                        <h3 style={{ fontSize: '1.5rem', color: '#ec4899', marginBottom: '1rem' }}>Hari Istimewamu</h3>
+                                        <p style={{ color: '#374151', lineHeight: '1.6' }}>
+                                            Di hari spesial ini, aku ingin kamu tahu betapa bersyukurnya aku memilikimu dalam hidupku. Setiap momen bersamamu adalah hadiah yang tak ternilai.
+                                        </p>
+                                    </div>
+
+                                    <div className="message-card">
+                                        <h3 style={{ fontSize: '1.5rem', color: '#ec4899', marginBottom: '1rem' }}>Terima Kasih</h3>
+                                        <p style={{ color: '#374151', lineHeight: '1.6' }}>
+                                            Terima kasih sudah menjadi cahaya dalam hidupku, sudah selalu ada di saat senang maupun sulit. Kamu membuat segalanya menjadi lebih indah.
+                                        </p>
+                                    </div>
+
+                                    <div className="message-card">
+                                        <h3 style={{ fontSize: '1.5rem', color: '#ec4899', marginBottom: '1rem' }}>Doa & Harapan</h3>
+                                        <p style={{ color: '#374151', lineHeight: '1.6' }}>
+                                            Semoga tahun ini membawa kebahagiaan, kesehatan, dan semua impianmu tercapai. Aku akan selalu ada di sampingmu untuk mendukung setiap langkahmu.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div style={{
+                                    background: 'linear-gradient(to right, #ec4899, #a855f7)',
+                                    padding: '3rem',
+                                    borderRadius: '1.5rem',
+                                    textAlign: 'center',
+                                    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)'
+                                }}>
+                                    <p style={{ fontSize: '2rem', color: 'white', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                        "Kamu adalah hadiah terbaik dalam hidupku"
+                                    </p>
+                                    <p style={{ fontSize: '1.25rem', color: '#fce7f3' }}>
+                                        Aku mencintaimu lebih dari kata-kata bisa ungkapkan ❤️
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Photo Gallery */}
+                        <div style={{ padding: '4rem 1rem' }}>
+                            <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                                <h2 style={{ fontSize: '3rem', textAlign: 'center', color: '#374151', marginBottom: '3rem' }}>
+                                    Merayakan Hari Istimewamu 🎊
+                                </h2>
+
+                                <div className="photo-gallery" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+                                    <div style={{ aspectRatio: '1', overflow: 'hidden', borderRadius: '1rem', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)' }}>
+                                        <img src="https://images.unsplash.com/photo-1621797005674-48e0150206da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyb21hbnRpYyUyMGNvdXBsZSUyMGJlYWNoJTIwc3Vuc2V0fGVufDF8fHx8MTc3MDYxODU4Nnww&ixlib=rb-4.1.0&q=80&w=600" alt="Kenangan Bersama" />
+                                    </div>
+                                    <div style={{ aspectRatio: '1', overflow: 'hidden', borderRadius: '1rem', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)' }}>
+                                        <img src="https://images.unsplash.com/photo-1766202510129-ec4ef279e877?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGNvdXBsZSUyMHBvcnRyYWl0JTIwdG9nZXRoZXJ8ZW58MXx8fHwxNzcwNjUxMTMwfDA&ixlib=rb-4.1.0&q=80&w=600" alt="Momen Spesial" />
+                                    </div>
+                                    <div style={{ aspectRatio: '1', overflow: 'hidden', borderRadius: '1rem', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)' }}>
+                                        <img src="https://images.unsplash.com/photo-1763827041875-5e2ee41d9578?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3VwbGUlMjBzZWxmaWUlMjByb21hbnRpY3xlbnwxfHx8fDE3NzA2NTExMzB8MA&ixlib=rb-4.1.0&q=80&w=600" alt="Kebersamaan Kita" />
+                                    </div>
+                                </div>
+
+                                <div style={{ textAlign: 'center' }}>
+                                    <p style={{ fontSize: '2.5rem', color: '#374151', marginBottom: '1rem' }}>
+                                        Happy Birthday, My Love! 🎂✨
+                                    </p>
+                                    <p style={{ fontSize: '1.25rem', color: '#6b7280', maxWidth: '800px', margin: '0 auto', lineHeight: '1.6' }}>
+                                        Semoga hari ini dan setiap hari selalu dipenuhi dengan senyuman, tawa, dan kebahagiaan. Aku beruntung bisa merayakan hari spesial ini bersamamu.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [isLoggedIn, setIsLoggedIn] = useState(false);
+            const [confirmationCount, setConfirmationCount] = useState(0);
+            const [showBirthday, setShowBirthday] = useState(false);
+
+            const handleLogin = () => {
+                setIsLoggedIn(true);
+            };
+
+            const handleConfirm = () => {
+                if (confirmationCount < 2) {
+                    setConfirmationCount(confirmationCount + 1);
+                } else {
+                    setShowBirthday(true);
+                }
+            };
+
+            const handleCancel = () => {
+                setIsLoggedIn(false);
+                setConfirmationCount(0);
+            };
+
+            if (!isLoggedIn) {
+                return <LoginPage onLogin={handleLogin} />;
+            }
+
+            if (!showBirthday) {
+                return (
+                    <ConfirmationPage
+                        onConfirm={handleConfirm}
+                        onCancel={handleCancel}
+                        confirmationCount={confirmationCount}
+                    />
+                );
+            }
+
+            return <BirthdayPage />;
+        }
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
